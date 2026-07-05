@@ -1,0 +1,51 @@
+CHAT LOGS — messages sent to Claude in this session
+Date: 2026-07-05
+(Newest entries appended at the bottom.)
+
+===============================================================================
+
+[1] Change the claude.md for just the basic and short instructions by reading
+    from "project-info.txt" and at last add a messages to never add/commit/push
+    and also a message to tell that always ask questions for clarification
+    before making any updates.
+
+[2] Now create a todo list to complete each app-# one by one then we will start
+    discussing each app and then create it and like that we will move ahead
+    one-by-one
+
+[3] Also create a separate chat-logs.txt file to log all the chat messages i am
+    sending to claude in this sessions. Also store the questions asked by claude 
+    and its answer in one go as a chat message entry in chat-logs.txt
+
+[4] Want me to also add this logging note to CLAUDE.md so it's remembered across
+    sessions? --> yes (for this project)
+
+[5] Lets discuss app-1 and then create it
+
+[6] (Claude asked clarifying questions about app-1; my answers below.)
+    Q1. How should the frontend talk to the backend locally, given the
+        Secure/SameSite=None cookie?            -> Separate ports + CORS
+    Q2. What language for the frontend (and backend)?  -> Plain JavaScript
+    Q3. How to configure the JWT secret and expiry?    -> .env file
+    Q4. How should the chat UI be styled?              -> Tailwind CSS
+
+[7] Keep a common .env and .gitignore in this repo
+
+[8] Use semicolons in javascript.
+
+[9] For each app-#, frontend will run at 500# and backend will run at 700#
+
+[10] See the recent changes in git status which are not staged and accordingly
+     adjust frontend to use computer-ip:port instead of localhost
+
+[11] (Claude asked how to handle the Secure cookie / CORS for LAN access.)
+     -> allow backend cors to allow all (make sure it works with and without
+        credentials)
+
+[12] change the logic to use localstorage instead of cookie
+
+[13] Make the frontend mobile responsive
+
+[14] keep the apis as seperate hook in frotend in hooks folder
+
+[15] keep the delay of 20 seconds for frontend polling.

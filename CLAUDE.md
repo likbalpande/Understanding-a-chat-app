@@ -15,6 +15,11 @@ Read **`project-info.txt`** for the full spec — shared conventions and what ea
 - **Progression:** app-1 polling → app-2 SSE → app-3 WebSockets → app-4 WS auth
   → app-5 active-users list → app-6 multiple chat groups.
 - Keep everything **basic and clean — do not over-engineer.**
+- **Shared config:** one common `.env` and `.gitignore` at the repo root (not
+  per-folder). Backends load the root `.env`; frontends point Vite `envDir` there.
+- **Code style:** always use **semicolons** in JavaScript.
+- **Ports:** per app, frontend runs at `500#` and backend at `700#` (e.g. app-1
+  → frontend `5001`, backend `7001`). Baked into each app's code as defaults.
 
 ## Rules
 - **Never `git add`, `git commit`, or `git push`.** Leave all version control to me.
