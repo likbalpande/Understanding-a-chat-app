@@ -49,3 +49,12 @@ Date: 2026-07-05
 [14] keep the apis as seperate hook in frotend in hooks folder
 
 [15] keep the delay of 20 seconds for frontend polling.
+
+[16] now lets discuss and create app-2
+
+[17] (Claude asked how to authenticate the SSE stream; noted EventSource can't
+      send headers.)
+     -> is there any other way other than sending in query?
+     -> (after seeing options) EventSource + ?token=
+
+
