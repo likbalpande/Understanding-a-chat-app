@@ -71,4 +71,19 @@ Date: 2026-07-05
      -> WS auth: query param ?token=
      -> keep the 2s delay in app-4
 
+[22] now lets discuss and create app-5
+     (Claude asked which users appear in the list + how presence reaches the
+      frontend.)
+     -> all logged-in users (online green, offline gray, active sorted to top)
+     -> presence over the WebSocket as typed events
+
+[23] keep the initial renders of users using GET api and upcoming changes using
+     websocket
+
+[24] i would want to send only the user connected or disconnected event instead
+     of whole list of users
+
+[25] show the list of active users max 8 (green ones first) at the top, after
+     title of the group in the mobile view
+
 
