@@ -58,9 +58,17 @@ Date: 2026-07-05
      -> (after seeing options) EventSource + ?token=
 
 [18] now lets discuss and create app-3
-     (Claude asked how the unauthenticated WS gets the sender + whether GET
+     
+[19] (Claude asked how the unauthenticated WS gets the sender + whether GET
       /messages still serves history.)
      -> WS identity: client sends username in the payload
      -> WS for live, GET /messages for history
+
+[20] now lets discuss and create app-4
+     
+[21] (Claude asked how to pass the token on the WS handshake + whether to keep
+      the 2s broadcast delay added in app-3.)
+     -> WS auth: query param ?token=
+     -> keep the 2s delay in app-4
 
 
