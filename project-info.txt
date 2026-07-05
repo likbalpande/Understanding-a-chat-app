@@ -1,0 +1,78 @@
+In all the projects the information is stored in the in-memory object (lets call it database), and keep the table names as its keys and the table rows as an array value.
+Lets clear it every 1 hour after the server started.
+
+-------------------------------------------------------------------------------------------------------
+
+We will follow a MVC structure in the backend:
+src/
+    apps/
+        chat/
+            dto/
+                get-messages.dto.js (zod)
+                post-messages.dto.js (zod)
+            routes.js
+            controllers.js
+            service.js (no separate DAL layer)
+        auth/
+    middlewares
+        auth.middleware.js
+    database
+    utils
+    server.js
+
+Keep the backend and frontend code as basic and clean as possible. No need to over engineer things.
+
+-------------------------------------------------------------------------------------------------------
+
+1. The "app-1/backend-1" has one single chat group. 
+    It has a authentication mechanism /get-in where user put his username and password.
+    Username should be unique - thats it. Store password normally.
+    If username already exists then match and log the user in with jwt token stored in cookie (http-only: true, secure:true, same-site:none)
+    If username doesn't exists then create a user entry and log the user in.
+
+    It will also have /me api endpoint for frontend to validate the current user is logged in or not and also get its username.
+
+    There is a POST /messages endpoint to send the message in the group. 
+        It does authentication before the main controller is invoked.
+        When storing store username, message, datetime.
+
+    There is a GET /messages endpoint to send the message in the group. 
+        It does authentication before the main controller is invoked.
+        The GET API only returns last 100 messages.
+
+    Create a very basic react frontend corresponding to these apis. 
+    Keep the UI clean and standard.
+    Only two pages are mostly required "/" to show all the chat messages and send a new chat message.
+    It has two columns (looks mostly like whatsapp in terms of layout).
+    The only thing is there is only one chat group and nothing else in the left column.
+    The name of the group is also fixed - "Builders forum 👨🏻‍💻"
+    The "/" page is a protected route. The user needs to get it. There should be a separate "/get-in" page for it.
+    The frontend polls the GET messages API every 10 seconds.
+        
+
+2. The "app-2/backend-2" is an extension of "app-1". 
+    There is one extra feature that user can connect to the backend-server for server sent events and then
+    whenever the server receives a new message, backend-server then sends that as a server event to connected frontend/s.
+    The frontend will now not poll for the messages but it will get the message in the form of server sent event.
+
+3. The "app-3/backend-3" is an extension of "app-2".
+    Here instead of using POST "/messages" and server sent events, the backend uses websockets (ws library).
+    GET "/messages" api endpoint remains as it is.
+    There is no authentication on websocket connection. 
+    The frontend also now uses websocket logic instead of server sent events.
+
+4. The "app-4/backend-4" is an extension of "app-3".
+    It has authentication on websocket connection as well.
+
+5. The "app-5/backend-5" is an extension of "app-4".
+    It has will show list of active users in the frontend as the third column (username and green-dot).
+    If someone goes offline, then it turns gray. Also, it sorts to keep active (green dot) users to top.
+    Add a corresponding backend support for it.
+
+6. The "app-6/backend-6" is an extension of "app-5".
+    It has a button to initiate chat with a new user.
+    A new chat group for these two are created "type-personal" and then in the frontend, 
+    on the left side, a new entry will be there. 
+    Now user can choose to send message to any chat he wants by choosing from left pane.
+    The right-most pane still shows the active users list.
+    Its more like whatsapp but a basic version.
