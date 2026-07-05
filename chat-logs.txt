@@ -57,4 +57,10 @@ Date: 2026-07-05
      -> is there any other way other than sending in query?
      -> (after seeing options) EventSource + ?token=
 
+[18] now lets discuss and create app-3
+     (Claude asked how the unauthenticated WS gets the sender + whether GET
+      /messages still serves history.)
+     -> WS identity: client sends username in the payload
+     -> WS for live, GET /messages for history
+
 
