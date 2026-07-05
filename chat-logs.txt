@@ -72,18 +72,28 @@ Date: 2026-07-05
      -> keep the 2s delay in app-4
 
 [22] now lets discuss and create app-5
-     (Claude asked which users appear in the list + how presence reaches the
+     
+[23] (Claude asked which users appear in the list + how presence reaches the
       frontend.)
      -> all logged-in users (online green, offline gray, active sorted to top)
      -> presence over the WebSocket as typed events
 
-[23] keep the initial renders of users using GET api and upcoming changes using
+[24] keep the initial renders of users using GET api and upcoming changes using
      websocket
 
-[24] i would want to send only the user connected or disconnected event instead
+[25] i would want to send only the user connected or disconnected event instead
      of whole list of users
 
-[25] show the list of active users max 8 (green ones first) at the top, after
+[26] show the list of active users max 8 (green ones first) at the top, after
      title of the group in the mobile view
+
+[27] now lets discuss and create app-6
+     
+[28] (Claude asked how to start a DM + which users are selectable.)
+     -> "New chat" button + user picker
+     -> all registered users selectable
+
+[29] Blocked request. This host ("test.likhilesh.in") is not allowed. ...
+     allow it for all the frontends
 
 

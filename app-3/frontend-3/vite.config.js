@@ -10,5 +10,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   // Read the shared .env from the repo root (two levels up).
   envDir: path.resolve(__dirname, '../../'),
-  server: { port: 5003 }, // app-3 frontend
+  server: { port: 5003, allowedHosts: ['test.likhilesh.in'] }, // app-3 frontend
 });
